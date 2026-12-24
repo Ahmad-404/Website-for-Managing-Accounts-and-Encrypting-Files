@@ -19,6 +19,7 @@ const Category = () => {
   const [url, setUrl] = useState('');
   const [data, setData] = useState([]);
   const [file, setFile] = useState(null);
+  const [message, setMessage] = useState('');
 
   const handleFileChange = (event) => {
       setFile(event.target.files[0]);
@@ -31,7 +32,7 @@ const Category = () => {
     formData.append('file', file);
 
     try {
-        const response = await fetch('http://127.0.0.1:8000/encrypt/', {
+        const response = await fetch('http://127.0.0.1:8000/api/customers/encrypt/', {
             method: 'POST',
             body: formData,
         });
@@ -40,15 +41,26 @@ const Category = () => {
             throw new Error('Network response was not ok');
         }
 
-        const data = await response.json();
-        console.log(data);
+        setMessage('File encrypted. The result is saved in the back folder.');
     } catch (error) {
         console.error('Error:', error);
+        setMessage('The file was not encrypted.');
     }
   }
 
   const handleDecrypt = async (event) => {
-    await fetch('http://127.0.0.1:8000/decrypt/');
+    try {
+        const response = await fetch('http://127.0.0.1:8000/api/customers/decrypt/');
+
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+
+        setMessage('File decrypted. The result is saved in the back folder.');
+    } catch (error) {
+        console.error('Error:', error);
+        setMessage('The file was not decrypted.');
+    }
   }
   const navigate = useNavigate();
 
@@ -165,6 +177,7 @@ const Category = () => {
       <Button variant="contained"
         onClick={handleDecrypt}
       >Decryption</Button>
+      <p>{message}</p>
 
     </Box>
   )

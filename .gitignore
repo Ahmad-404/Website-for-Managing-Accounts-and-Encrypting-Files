@@ -1,0 +1,22 @@
+# Keys, database and files the site creates when it runs
+*.pem
+key_file
+db.sqlite3
+encrypted_file
+decrypted_file*
+
+# Installed packages, builds and caches
+node_modules/
+build/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment settings
+.env
+
+# Computer leftovers
+.DS_Store
+__MACOSX/
+Thumbs.db
