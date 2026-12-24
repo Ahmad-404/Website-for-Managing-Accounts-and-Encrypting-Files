@@ -87,16 +87,11 @@ const Category = () => {
     let response = await authFetch('log/add/' + soc_id + '/')
   }
 
+  // crypto.getRandomValues is made for secrets, Math.random is not.
   function makeid(length) {
-    let result = '';
     const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    const charactersLength = characters.length;
-    let counter = 0;
-    while (counter < length) {
-      result += characters.charAt(Math.floor(Math.random() * charactersLength));
-      counter += 1;
-    }
-    return result;
+    const numbers = window.crypto.getRandomValues(new Uint32Array(length));
+    return Array.from(numbers, number => characters[number % characters.length]).join('');
   }
 
   return(
@@ -156,7 +151,7 @@ const Category = () => {
                   </Table>
                 </TableCell>
                 <TableCell>
-                  {makeid(8)}
+                  {makeid(16)}
                 </TableCell>
               </TableRow>
             ))}
