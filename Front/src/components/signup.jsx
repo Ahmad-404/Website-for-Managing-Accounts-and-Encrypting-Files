@@ -32,11 +32,7 @@ export default function SignIn() {
       body: JSON.stringify(user)
     })
     if(response.status === 200){
-      let data = await response.json();
-      localStorage.setItem('user_id', data.id)
       navigate('/')
-    }else {
-      localStorage.setItem('user_id', null)
     }
   };
 

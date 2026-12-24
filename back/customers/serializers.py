@@ -25,6 +25,8 @@ class SocialModelSerializer(serializers.ModelSerializer):
     class Meta:
         model = Social
         fields= ['id', 'customer', 'account', 'username', 'password', 'url', 'updated_at']
+        # The server fills in the signed-in user. A request cannot choose one.
+        read_only_fields= ['customer']
         
     def create(self, validated_data):
         with open("secrit_key.pem", 'rb') as file:

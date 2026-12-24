@@ -136,6 +136,13 @@ CORS_ALLOW_ALL_ORIGINS= True
 
 
 REST_FRAMEWORK = {
+    # Every request needs the token from sign-in unless the view allows anyone.
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'customers.authentication.CustomerTokenAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
     'DEFAULT_RENDERER_CLASSES': [
         'rest_framework.renderers.JSONRenderer',
         'rest_framework.renderers.BrowsableAPIRenderer',

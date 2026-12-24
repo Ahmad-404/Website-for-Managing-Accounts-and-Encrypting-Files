@@ -3,8 +3,9 @@ from . import views
 
 urlpatterns = [
     path('check-user/', view= views.checkUser),
+    path('logout/', view= views.logout),
     path('add-user/', view= views.addUser),
-    path('socials/<int:id>/', view= views.getAllSocials),
+    path('socials/', view= views.getAllSocials),
     path('socials/create/', view= views.create),
     path('log/add/<int:id>/', view= views.newSocials),
     path('log/<int:id>/', view= views.getAllSocialsLog),

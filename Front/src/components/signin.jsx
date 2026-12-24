@@ -31,10 +31,10 @@ export default function SignIn() {
     })
     if(response.status === 200){
       let data = await response.json();
-      localStorage.setItem('user_id', data.id)
+      localStorage.setItem('token', data.token)
       navigate('/dashboard')
     }else {
-      localStorage.setItem('user_id', null)
+      localStorage.removeItem('token')
     }
   };
 

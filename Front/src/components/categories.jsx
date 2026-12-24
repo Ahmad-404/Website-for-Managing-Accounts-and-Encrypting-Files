@@ -14,6 +14,9 @@ import {
 
 import CategoryIcon from '@mui/icons-material/Category';
 
+import { authFetch } from "../api";
+import AddAccount from "./addaccount";
+
 
 const Category = () => {
   const [url, setUrl] = useState('');
@@ -32,7 +35,7 @@ const Category = () => {
     formData.append('file', file);
 
     try {
-        const response = await fetch('http://127.0.0.1:8000/api/customers/encrypt/', {
+        const response = await authFetch('encrypt/', {
             method: 'POST',
             body: formData,
         });
@@ -50,7 +53,7 @@ const Category = () => {
 
   const handleDecrypt = async (event) => {
     try {
-        const response = await fetch('http://127.0.0.1:8000/api/customers/decrypt/');
+        const response = await authFetch('decrypt/');
 
         if (!response.ok) {
             throw new Error('Network response was not ok');
@@ -65,7 +68,7 @@ const Category = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if(localStorage.getItem('user_id')){
+    if(localStorage.getItem('token')){
       getData();
     } else {
       navigate('/')
@@ -73,7 +76,7 @@ const Category = () => {
   }, [])
 
   const getData = async() => {
-    let response = await fetch('http://127.0.0.1:8000/api/customers/socials/' + localStorage.getItem('user_id') + '/')
+    let response = await authFetch('socials/')
     if(response.status === 200){
       let items = await response.json()
       setData(items)
@@ -81,7 +84,7 @@ const Category = () => {
   }
 
   const AddLog = async(soc_id) => {
-    let response = await fetch('http://127.0.0.1:8000/api/customers/log/add/' + soc_id + '/')
+    let response = await authFetch('log/add/' + soc_id + '/')
   }
 
   function makeid(length) {
@@ -160,6 +163,9 @@ const Category = () => {
           </TableBody>
         </Table>
       </TableContainer>
+
+      <AddAccount onAdded={getData} />
+
       {/* <iframe src={url}
         style={{
           margin: "30px",

@@ -5,7 +5,8 @@ A website that saves account details with encrypted passwords, and encrypts and 
 ## What it does
 
 - Sign up and sign in. Login passwords are stored as hashes, not as text.
-- Shows your saved accounts. Their passwords are stored encrypted (Fernet) and decrypted only when the page shows them.
+- Keeps every user's accounts apart. Signing in gives the page a random token, the page sends it with each request, and the server uses it to know who is asking.
+- Adds and shows your saved accounts. Their passwords are stored encrypted (Fernet) and decrypted only when the page shows them.
 - Suggests a new random password for each account, and logs every time you press its Link button.
 - Encrypts a file with AES and decrypts it again.
 
@@ -35,19 +36,7 @@ Then open http://localhost:3000 and sign up.
 
 ## Add an account
 
-There is no page for this yet. Open http://127.0.0.1:8000/api/customers/socials/create/, paste this into the Content box and press POST:
-
-```json
-{
-  "customer": 1,
-  "account": "Example",
-  "username": "demo",
-  "password": "demo-password",
-  "url": "https://example.com"
-}
-```
-
-`customer` is the user's number. The first person to sign up is 1.
+Sign in, fill in the boxes under the table and press Add account.
 
 ## Where the files go
 

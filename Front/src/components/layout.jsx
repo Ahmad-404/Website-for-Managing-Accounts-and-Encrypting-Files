@@ -17,6 +17,8 @@ import Button from '@mui/material/Button';
 
 import { Outlet, useNavigate } from 'react-router-dom';
 
+import { authFetch } from '../api';
+
 const drawerWidth = 240;
 
 function DrawerAppBar(props) {
@@ -57,7 +59,9 @@ function DrawerAppBar(props) {
           <Button
             variant="h6"
             sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
-            onClick={() => {
+            onClick={async() => {
+              // The server deletes the token, so nobody can use it again.
+              await authFetch('logout/', { method: 'POST' }).catch(() => {})
               localStorage.clear()
               navigate('/')
             }}
