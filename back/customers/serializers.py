@@ -1,3 +1,4 @@
+from django.contrib.auth.hashers import make_password
 from rest_framework import serializers
 from .models import Customer, Social, Log
 
@@ -7,6 +8,13 @@ class CustomerModelSerializer(serializers.ModelSerializer):
     class Meta:
         model= Customer
         fields= '__all__'
+        # The password is accepted at sign-up but never sent back.
+        extra_kwargs= {'password': {'write_only': True}}
+
+    def create(self, validated_data):
+        # Save a hash of the password, never the password itself.
+        validated_data['password']= make_password(validated_data['password'])
+        return super().create(validated_data)
         
 class LogModelSerializer(serializers.ModelSerializer):
     class Meta:

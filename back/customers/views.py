@@ -1,3 +1,4 @@
+from django.contrib.auth.hashers import check_password
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from rest_framework import status
@@ -11,9 +12,8 @@ from .serializers import CustomerModelSerializer, SocialModelSerializer, SocialM
 @api_view(['POST'])
 def checkUser(request):
     data = request.data
-    client= Customer.objects.filter(username= data['username'], 
-                                  password= data['password']).first()
-    if client:
+    client= Customer.objects.filter(username= data['username']).first()
+    if client and check_password(data['password'], client.password):
         serializer = CustomerModelSerializer(client)
         return Response(serializer.data, status= status.HTTP_200_OK)
     return Response({"error":"username error"}, status= status.HTTP_404_NOT_FOUND)  

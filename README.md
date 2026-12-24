@@ -4,7 +4,7 @@ A website that saves account details with encrypted passwords, and encrypts and 
 
 ## What it does
 
-- Sign up and sign in.
+- Sign up and sign in. Login passwords are stored as hashes, not as text.
 - Shows your saved accounts. Their passwords are stored encrypted (Fernet) and decrypted only when the page shows them.
 - Suggests a new random password for each account, and logs every time you press its Link button.
 - Encrypts a file with AES and decrypts it again.
