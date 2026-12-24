@@ -20,19 +20,28 @@ export default function SignIn() {
     first_name: '',
     last_name: ''
   });
+  const [message, setMessage] = useState('');
 
   const navigate = useNavigate();
   
   const handleSubmit = async() => {
-    let response = await fetch("http://127.0.0.1:8000/api/customers/add-user/", {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(user)
-    })
-    if(response.status === 200){
-      navigate('/')
+    setMessage('')
+    try {
+      let response = await fetch("http://127.0.0.1:8000/api/customers/add-user/", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(user)
+      })
+      if(response.status === 200){
+        navigate('/')
+      }else {
+        setMessage(response.status === 400 ? 'Fill in every box, or try another username.' : 'Something went wrong on the server.')
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      setMessage('The server is not answering.')
     }
   };
 
@@ -121,6 +130,7 @@ export default function SignIn() {
                 }))
               }}
             />
+            {message && <Typography color="error" role="alert">{message}</Typography>}
             <Button
               onClick={handleSubmit}
               fullWidth

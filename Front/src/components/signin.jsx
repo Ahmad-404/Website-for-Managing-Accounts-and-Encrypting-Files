@@ -18,23 +18,31 @@ export default function SignIn() {
     username: '',
     password: ''
   });
+  const [message, setMessage] = useState('');
 
   const navigate = useNavigate();
   
   const handleSubmit = async() => {
-    let response = await fetch("http://127.0.0.1:8000/api/customers/check-user/", {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(user)
-    })
-    if(response.status === 200){
-      let data = await response.json();
-      localStorage.setItem('token', data.token)
-      navigate('/dashboard')
-    }else {
-      localStorage.removeItem('token')
+    setMessage('')
+    try {
+      let response = await fetch("http://127.0.0.1:8000/api/customers/check-user/", {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(user)
+      })
+      if(response.status === 200){
+        let data = await response.json();
+        localStorage.setItem('token', data.token)
+        navigate('/dashboard')
+      }else {
+        localStorage.removeItem('token')
+        setMessage(response.status === 404 ? 'Wrong username or password.' : 'Something went wrong on the server.')
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      setMessage('The server is not answering.')
     }
   };
 
@@ -91,6 +99,7 @@ export default function SignIn() {
                 }))
               }}
             />
+            {message && <Typography color="error" role="alert">{message}</Typography>}
             <Button
               onClick={handleSubmit}
               fullWidth
